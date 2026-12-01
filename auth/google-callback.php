@@ -82,7 +82,9 @@ try {
     exit;
 
 } catch (Throwable $e) {
-    error_log('Google OAuth error: ' . $e->getMessage());
-    header('Location: ' . BASE_URL . '/index.php?error=oauth');
+    // TEMPORARY FOR DEBUGGING: Show error on screen instead of redirecting to avoid infinite loops.
+    echo "<h1>OAuth Error</h1>";
+    echo "<p>" . htmlspecialchars($e->getMessage()) . "</p>";
+    echo "<pre>" . htmlspecialchars($e->getTraceAsString()) . "</pre>";
     exit;
 }
